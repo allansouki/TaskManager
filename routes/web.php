@@ -1,10 +1,10 @@
 <?php
 
 use App\Http\Controllers\ClienteController;
-use App\Http\Controllers\SiteController;
-use App\Http\Controllers\VerServicos;
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\FuncionarioController;
+use App\Http\Controllers\DemitirFuncionarioController;
+use App\Http\Controllers\ProjetoController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -16,15 +16,22 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'index');
 
-// Route::get('home', [SiteController::class, 'home']);
-// Route::get('contato', [SiteController::class, 'contato']);
-// Route::get('sobre', [SiteController::class, 'sobre']);
-// Route::get('servico/{codigo?}', VerServicos::class);
 
-Route::get('clientes', [ClienteController::class, 'index']);
-Route::get('clientes/create', [ClienteController::class, 'create']);
-Route::post('clientes', [ClienteController::class, 'store']);
+
+Route::get('clientes', [ClienteController::class, 'index'])->name('clients.index');
+Route::get('clientes/create', [ClienteController::class, 'create'])->name('clients.create');
+Route::post('clientes', [ClienteController::class, 'store'])->name('clients.store');
+Route::get('clientes/{cliente}/edit', [ClienteController::class, 'edit'])->name('clients.edit');
+Route::put('clientes/{cliente}', [ClienteController::class, 'update'])->name('clients.update');
+Route::delete('clientes/{cliente}', [ClienteController::class, 'destroy'])->name('clients.destroy');
+
+
+Route::resource('funcionarios', FuncionarioController::class)->except(['show']);
+
+
+Route::patch('funcionarios/{funcionario}/demissao', DemitirFuncionarioController::class)->name('funcionarios.demitir');
+
+
+Route::resource('projetos', ProjetoController::class);
